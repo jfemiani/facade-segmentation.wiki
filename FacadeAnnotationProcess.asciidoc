@@ -36,9 +36,12 @@ Once a sizeable number of facades are outlines, I will re-rectify the images usi
 
 We will then proceed to annotate features in the following order:
 
+NOTE: The order listed is so that I have time to review what we had last time and what can be used to compare against prior art, etc. Let me know before you move on from one feature to another.  
+
 . link:How-to-Annotate-Windows[Windows]
 . link:How-to-Annotate-Doors[Doors]
 . link:How-to-Annotate-Roofs[Roofs & Awnings]
+. link:How-to-Annotate-Shops[Shops & Signs]
 . link:How-to-Annotate-Balconies[Balconies]
 . link:How-to-Annotate-Fire-Escapes[Fire Escapes & Ladders]
 . link:How-to-Annotate-Shutters[Shutters]
