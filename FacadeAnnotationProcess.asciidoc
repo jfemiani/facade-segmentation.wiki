@@ -1,6 +1,13 @@
 # Facade Annotation Annotation Process
 John C. Femiani {femianjc@miamioh.edu}
 
+# Overview
+This wiki page relates to a continuing effort to increase the size and usefulness of our dataset.
+
+- 2017 data is http://handouts1.csi.miamioh.edu:82/vision/labelme.zip[labelme.zip] (as LabelMe/xml)
+- 2018 data will start with the unannotated images from 2017; but I will be proviing a new set soon that uses https://overpass-turbo.eu/[overpass] to select buildings with useful architectural styles and other tags. 
+
+# Terminology
 Some quick definitions:
 
 vertical::  In building-space, this is a direction parallel to the force of gravity. In images it has the usual meaning (y axis).
@@ -27,6 +34,8 @@ When shown a new image, **for each dominant and viable face**, draw a quad:
 4. Verify that the last edge (connecting the first and last point) is the projection of a _vertical_ line. 
 
 We consider a face **dominant and viable** if it is large and clear and mostly-included and mostly-unobstructed in the image. 
+
+NOTE: I expect this to take about 10-15 seconds per facade image. It can be done on reduced resolution versions of the images if that makes things faster. 
 
 # Testing Rectification
 I plan to provide a tool to let you visualize your results. In the meantime you may just have to learn to visualize. 
