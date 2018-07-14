@@ -42,14 +42,15 @@ I plan to provide a tool to let you visualize your results. In the meantime you 
 Once a sizeable number of facades are outlines, I will re-rectify the images using the quads you have provided. 
 
 We will then proceed to annotate features in the following order:
-. [Windows](How-to-Annotate-Windows)
-. [Doors](How-to-Annotate-Doors)
-. [Roofs & Awnings](How-to-Annotate-Roofs)
-. [Balconies](How-to-Annotate-Balconies)
-. [Fire Escapes & Ladders](How-to-Annotate-Fire-Escapes)
-. [Shutters](How-to-Annotate-Shutters)
-. [Moldings](How-to-Annotate-Moldings]
-. [Columns](How-to-Annotate-Columns]
+
+. link:How-to-Annotate-Windows[Windows]
+. link:How-to-Annotate-Doors[Doors]
+. link:How-to-Annotate-Roofs[Roofs & Awnings]
+. link:How-to-Annotate-Balconies[Balconies]
+. link:How-to-Annotate-Fire-Escapes[Fire Escapes & Ladders]
+. link:How-to-Annotate-Shutters[Shutters]
+. link:How-to-Annotate-Moldings[Moldings]
+. link:How-to-Annotate-Columns[Columns]
 
 
 
