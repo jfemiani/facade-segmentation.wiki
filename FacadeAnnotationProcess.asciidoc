@@ -11,7 +11,6 @@ building-local-coordinates (BLC):: A cartesian reference frame centered at the b
 face-local-coordinates (FLC):: A cartesian reference frame centered on a face or wall of the building. If you stand with your back against the wall facing away from the building, then the origin of the system is the lowest farthest point to you right. The X~flc~ axis is in the horizontal plane and also parallel in the plane of the wall, and pointing to your left. The Y~flc~ axis is also in the horizontal plane and pointed away from the wall (in the direction you would be facing). The Z~flc~ axis points Up (the same as Z~blc~).  
 
 # Objective of Facade Rectification
-Facades seem to be dominated by horizontal and vertical elements at a variety of scales; for example it is most comfortable if the floors of each level are horizontal. By detecting these dominant directions properly we can greatly reduce the complexity of facade images.  If we fail to determine these directions then the shapes of features may no longer easily be captured by rectangles; features that are aligned vertically or horizontally in space may no longer be aligned un-rectified images.
 
 - Rectified facades are easier to annotate; you can draw rectangles around most features instead of polygons
 - Rectified facades are (more) semantically correct; the _horizontal_ lines within the plane of the facade map to horizontal lines of the images, ditto for verticals.  
