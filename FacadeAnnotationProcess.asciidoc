@@ -1,0 +1,12 @@
+# Facade Annotation Annotation Process
+John C. Femiani {femianjc@miamioh.edu}
+
+Some quick definitions:
+
+vertical::  In building-space, this is a direction parallel to the force of gravity. In images it has the usual meaning (y axis).
+horizontal:: In space, this is perpendicular to the force of gravity. In images it has the usual meaning (x axis) 
+
+building-local-coordinates (BLC):: A cartesian reference frame centered at the building, with East($X_{blc}$), North($Y_{blc}$), and Up($Z_{blc}$) axises. The 
+
+# Initial GIS-based rectification
+- I used OSM and GSV metadata to estimate a rectangle in the 
