@@ -19,12 +19,6 @@ Facades seem to be dominated by horizontal and vertical elements at a variety of
 # Initial GIS-based rectification
 The initial GIS-based rectification was close, but not perfectly aligned.  During phase I we determined that annotation was fastest if manually corrected the labels.
 
-- I used OSM and GSV metadata to estimate FLC for each wall of a building. 
-- I estimated the facade extents within the XZ~flc~ plane based on the length of the face in OSM-GIS data and a hard-coded maximum heights (true heights of these buildings were not commonly annotated)
-- I splatted GSV colors onto a padded version of this rectangle; padded as follows:
-    - 2 meters to the left and right were added to give context
-    - 2.5 meters were padded to the bottom to compensate for the height of a vehicle-mounted camera relative to the ground plane. 
-
 # Manual Corrections
 When shown a new image, **for each dominant and viable face**, draw a quad:
 
