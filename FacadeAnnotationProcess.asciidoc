@@ -6,7 +6,15 @@ Some quick definitions:
 vertical::  In building-space, this is a direction parallel to the force of gravity. In images it has the usual meaning (y axis).
 horizontal:: In space, this is perpendicular to the force of gravity. In images it has the usual meaning (x axis) 
 
-building-local-coordinates (BLC):: A cartesian reference frame centered at the building, with East($X_{blc}$), North($Y_{blc}$), and Up($Z_{blc}$) axises. The 
+building-local-coordinates (BLC):: A cartesian reference frame centered at the building, with East(X~blc~), North($Y~blc~), and Up(Z~blc~) axises. The 'Up' directions would be considered _vertical_; the east and north directions span a horizontal plane near the building. 
+
+face-local-coordinates (FLC):: A cartesian reference frame centered on a face or wall of the building. If you stand with your back against the wall facing away from the building, then the origin of the system is the lowest farthest point to you right. The X~flc~ axis is in the horizontal plane and also parallel in the plane of the wall, and pointing to your left. The Y~flc~ axis is also in the horizontal plane and pointed away from the wall (in the direction you would be facing). The Z~flc~ axis points Up (the same as Z~blc~).  
 
 # Initial GIS-based rectification
-- I used OSM and GSV metadata to estimate a rectangle in the 
+- I used OSM and GSV metadata to estimate FLC for each wall of a building. 
+- I estimated the facade extents within the XZ~flc~ plane based on the length of the face in OSM-GIS data and a hard-coded maximum heights (true heights of these buildings were not commonly annotated)
+- I splatted GSV colors onto a padded version of this rectangle; padded as follows:
+    - 2 meters to the left and right were added to give context
+    - 2.5 meters were padded to the bottom to compensate for the height of a vehicle-mounted camera relative to the ground plane. 
+
+The initial GIS-based rectification was close, but not perfectly aligned. 
