@@ -10,11 +10,46 @@ building-local-coordinates (BLC):: A cartesian reference frame centered at the b
 
 face-local-coordinates (FLC):: A cartesian reference frame centered on a face or wall of the building. If you stand with your back against the wall facing away from the building, then the origin of the system is the lowest farthest point to you right. The X~flc~ axis is in the horizontal plane and also parallel in the plane of the wall, and pointing to your left. The Y~flc~ axis is also in the horizontal plane and pointed away from the wall (in the direction you would be facing). The Z~flc~ axis points Up (the same as Z~blc~).  
 
+# Objective of Facade Rectification
+Facades seem to be dominated by horizontal and vertical elements at a variety of scales; for example it is most comfortable if the floors of each level are horizontal. By detecting these dominant directions properly we can greatly reduce the complexity of facade images.  If we fail to determine these directions then the shapes of features may no longer easily be captured by rectangles; features that are aligned vertically or horizontally in space may no longer be aligned un-rectified images.
+
+- Rectified facades are easier to annotate; you can draw rectangles around most features instead of polygons
+- Rectified facades are (more) semantically correct; the _horizontal_ lines within the plane of the facade map to horizontal lines of the images, ditto for verticals.  
+
 # Initial GIS-based rectification
+The initial GIS-based rectification was close, but not perfectly aligned.  During phase I we determined that annotation was fastest if manually corrected the labels.
+
 - I used OSM and GSV metadata to estimate FLC for each wall of a building. 
 - I estimated the facade extents within the XZ~flc~ plane based on the length of the face in OSM-GIS data and a hard-coded maximum heights (true heights of these buildings were not commonly annotated)
 - I splatted GSV colors onto a padded version of this rectangle; padded as follows:
     - 2 meters to the left and right were added to give context
     - 2.5 meters were padded to the bottom to compensate for the height of a vehicle-mounted camera relative to the ground plane. 
 
-The initial GIS-based rectification was close, but not perfectly aligned. 
+# Manual Corrections
+When shown a new image, **for each dominant and viable face**, draw a quad:
+
+1. Draw a horizontal edge _near_ the bottom of the face, starting from the left of the image. Some parts of the face may extend below this edge and that is okay (the ground is not always horizontal). It is important that the edge is _horizontal in FLC_.  The starting and ending points of the line may be occluded; it is OK to guess where they are. 
+2. Add a point near the top right of the face. Again some walls have ornamentation or ledges that deviate from the plane of the wall; it is important that _within the facade plane_,  this edge is vertical. You may likely have to guess where to put the point, and it may be out in the sky. 
+3. Continue the process to add a horizontal edge as close to the topmost part of the building as you can. The line must be _horizontal_ in FLC. 
+4. Verify that the last edge (connecting the first and last point) is the projection of a _vertical_ line. 
+
+We consider a face **dominant and viable** if it is large and clear and mostly-included and mostly-unobstructed in the image. 
+
+# Testing Rectification
+I plan to provide a tool to let you visualize your results. In the meantime you may just have to learn to visualize. 
+
+# Continuing the Annotation Process..
+Once a sizeable number of facades are outlines, I will re-rectify the images using the quads you have provided. 
+
+We will then proceed to annotate features in the following order:
+. [Windows](How-to-Annotate-Windows)
+. [Doors](How-to-Annotate-Doors)
+. [Roofs & Awnings](How-to-Annotate-Roofs)
+. [Balconies](How-to-Annotate-Balconies)
+. [Fire Escapes & Ladders](How-to-Annotate-Fire-Escapes)
+. [Shutters](How-to-Annotate-Shutters)
+. [Moldings](How-to-Annotate-Moldings]
+. [Columns](How-to-Annotate-Columns]
+
+
+
